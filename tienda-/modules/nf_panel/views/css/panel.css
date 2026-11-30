@@ -280,16 +280,17 @@
 
 /* --- Catálogos (categories) --- */
 .nfp-catalog-form { margin-bottom: 18px; }
-.nfp-catalog-list { --nfp-cols: 3; --nfp-action-w: 172px; }
+.nfp-catalog-list { --nfp-cols: 4; --nfp-action-w: 150px; }
 .nfp .nfp-catalog-list .nfp-item { grid-template-columns: minmax(0, 1fr); }
 /* Subcatalogs: a small indent plus a colored edge, so the hierarchy reads without squeezing the row. */
 .nfp .nfp-catalog--sub { margin-left: calc(var(--nfp-level, 1) * 16px); border-left: 4px solid #b9cfe0; }
-.nfp-catalog__link { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; font-size: 14px; min-width: 0; }
+/* The store link is plain secondary text (copy it with the "Copiar enlace" button). */
+.nfp-catalog__link { display: flex; align-items: center; gap: 4px; margin: 2px 0; font-size: 13px; min-width: 0; color: var(--nfp-muted); }
+.nfp-catalog__link .material-icons { font-size: 16px; flex: none; }
 .nfp .nfp-catalog__link a {
-  flex: 1 1 0; min-width: 0; display: block; line-height: 36px;
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nfp-primary);
+  flex: 0 1 auto; min-width: 0; display: block; line-height: 32px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--nfp-muted);
 }
-.nfp-catalog__link .nfp-btn { flex: none; }
 .nfp-catalog__rename summary {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px;
   list-style: none; cursor: pointer; color: var(--nfp-primary); font-size: 14px; font-weight: 600;
@@ -307,10 +308,21 @@
 @container nfp (max-width: 479px) {
   .nfp .nfp-catalog--sub { margin-left: calc(var(--nfp-level, 1) * 8px); }
 }
-@container nfp (min-width: 880px) {
+@container nfp (min-width: 1040px) {
   .nfp .nfp-catalog-list .nfp-item { grid-template-columns: minmax(0, 1fr) auto; }
 }
-@container nfp (min-width: 760px) and (max-width: 879px) {
-  /* Not enough room for the URL beside three buttons: keep the actions under the info. */
-  .nfp .nfp-catalog-list .nfp-item__actions { grid-column: 1 / -1; }
+@container nfp (min-width: 760px) and (max-width: 1039px) {
+  /* Not enough room beside four buttons: keep the actions under the info, left aligned. */
+  .nfp .nfp-catalog-list .nfp-item__actions { grid-column: 1 / -1; justify-content: start; }
+}
+@container nfp (min-width: 480px) and (max-width: 759px) {
+  .nfp .nfp-catalog-list .nfp-item__actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Wide panel (computer): slightly more compact buttons, same size everywhere. */
+@container nfp (min-width: 760px) {
+  .nfp .nfp-btn { min-height: 40px; font-size: 14px; }
+  .nfp .nfp-btn .material-icons { font-size: 18px; }
+  .nfp .nfp-btn--big { min-height: 46px; font-size: 16px; }
+  .nfp .nfp-item__name { font-size: 16px; }
 }

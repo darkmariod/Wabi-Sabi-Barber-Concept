@@ -40,8 +40,8 @@
             {if $c.children}<span class="nfp-muted">· {l s='%n% subcatálogos' sprintf=['%n%' => $c.children] d='Modules.Nfpanel.Admin'}</span>{/if}
           </div>
           <div class="nfp-catalog__link">
+            <i class="material-icons" aria-hidden="true">link</i>
             <a href="{$c.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener" title="{$c.url|escape:'html':'UTF-8'}">{$c.url|escape:'html':'UTF-8'}</a>
-            <button class="nfp-btn nfp-btn--ghost nfp-btn--small js-nfp-copy" type="button" data-copy="{$c.url|escape:'html':'UTF-8'}"><i class="material-icons" aria-hidden="true">content_copy</i>{l s='Copiar enlace' d='Modules.Nfpanel.Admin'}</button>
           </div>
           <details class="nfp-catalog__rename">
             <summary><i class="material-icons" aria-hidden="true">edit</i>{l s='Cambiar nombre' d='Modules.Nfpanel.Admin'}</summary>
@@ -56,6 +56,7 @@
         </div>
         <div class="nfp-item__actions">
           <a class="nfp-btn nfp-btn--primary" href="{$c.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener"><i class="material-icons" aria-hidden="true">visibility</i>{l s='Ver en la tienda' d='Modules.Nfpanel.Admin'}</a>
+          <button class="nfp-btn nfp-btn--ghost js-nfp-copy" type="button" data-copy="{$c.url|escape:'html':'UTF-8'}"><i class="material-icons" aria-hidden="true">content_copy</i>{l s='Copiar enlace' d='Modules.Nfpanel.Admin'}</button>
           <form method="post" action="{$nf_base_url|escape:'html':'UTF-8'}&amp;section=catalogs">
             <input type="hidden" name="token" value="{$nf_token|escape:'html':'UTF-8'}">
             <input type="hidden" name="nf_action" value="toggle_catalog">

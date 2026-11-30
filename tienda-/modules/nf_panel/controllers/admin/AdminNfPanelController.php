@@ -36,8 +36,10 @@ class AdminNfPanelController extends ModuleAdminController
     public function setMedia($isNewTheme = false)
     {
         parent::setMedia($isNewTheme);
-        $this->addCSS(_MODULE_DIR_ . $this->module->name . '/views/css/panel.css');
-        $this->addJS(_MODULE_DIR_ . $this->module->name . '/views/js/panel.js');
+        // Version the files by modification time so browsers pick up panel updates right away.
+        $dir = _PS_MODULE_DIR_ . $this->module->name . '/views/';
+        $this->addCSS(_MODULE_DIR_ . $this->module->name . '/views/css/panel.css?v=' . (int) @filemtime($dir . 'css/panel.css'));
+        $this->addJS(_MODULE_DIR_ . $this->module->name . '/views/js/panel.js?v=' . (int) @filemtime($dir . 'js/panel.js'));
     }
 
     public function initPageHeaderToolbar()
