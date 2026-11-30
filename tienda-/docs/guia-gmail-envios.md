@@ -9,6 +9,16 @@ Al terminar:
 
 ---
 
+## Antes de la llamada
+
+| Quién | Tiene listo |
+|---|---|
+| Dueño | Su celular con la sesión de **natufitness@gmail.com** abierta, y su contraseña del panel |
+| Desarrollador | La terminal con acceso al servidor y un celular para la compra de prueba |
+| Desarrollador | Un correo de prueba con **+prueba**, ej.: `tunombre+prueba@gmail.com` (llega a tu Gmail normal y después se borra fácil) |
+
+---
+
 ## Parte 1 — El dueño saca la contraseña de aplicación (5 min)
 
 > La hace el **dueño**, en su celular o computadora, con la sesión iniciada en **natufitness@gmail.com**.
@@ -65,22 +75,32 @@ Al terminar:
 
 ## Parte 3 — Compra de prueba de punta a punta (10 min)
 
-1. Desde un celular, comprar un producto en **natufitness.sevenbarber.app** con un correo real del desarrollador. Elegir **Envío a domicilio** y pagar por **Transferencia**.
+1. Desde un celular, comprar un producto en **natufitness.sevenbarber.app** con el correo **+prueba** del desarrollador. Elegir **Envío a domicilio** y pagar por **Transferencia**.
+   En la confirmación, tocar **"Enviar mi pedido por WhatsApp"**: se abre la app de WhatsApp con el pedido escrito y se toca **Enviar**.
 2. Revisar que lleguen:
 
    | Llega a | Correo |
    |---|---|
    | natufitness@gmail.com | **Nuevo pedido: #… – REFERENCIA** |
    | Cliente | **Confirmación de pedido** y **En espera de pago por transferencia** |
+   | WhatsApp de la tienda | El mensaje con el pedido, la dirección y el teléfono del cliente |
 
 3. El dueño entra al panel en **natufitness.sevenbarber.app/admin-nf/** con natufitness@gmail.com y su contraseña.
 4. Ir a **Mi Tienda → Pedidos** y en el pedido tocar **Pago recibido**:
    - Al cliente le llega **"Pago aceptado"**.
-   - En el panel aparece el cuadro verde **"Avisar a … por WhatsApp"** con el mensaje ya escrito. Tocar el botón, se abre WhatsApp, y tocar **Enviar**.
+   - En el panel aparece el cuadro verde **"Avisar a … por WhatsApp"** con el mensaje ya escrito. Tocar el botón: en el celular se abre la app de WhatsApp (en computadora, WhatsApp Web) con el mensaje listo; tocar **Enviar**.
 5. Escribir el **número de guía** del courier en el campo **"Número de guía (opcional)"** y tocar **Enviado**:
    - Al cliente le llega **"Enviado"** con el número de guía.
    - El mensaje de WhatsApp también lleva el número de guía.
 6. Cuando el cliente reciba el paquete, tocar **Entregado**. Llega el correo **"Entregado"** y se puede avisar por WhatsApp.
+
+7. Al terminar, el desarrollador borra el pedido de prueba (solo borra los de correos **+prueba** o de las pruebas automáticas):
+
+   ```bash
+   cd /opt/natufitness && docker compose exec -T -u www-data prestashop php /opt/natufitness/scripts/setup-owner.php --purge-demo-orders --dry-run
+   ```
+
+   Revisar la lista y, si está bien, repetir sin `--dry-run`.
 
 Para pedidos con **Retiro en local**, el botón es **Listo para retirar** en lugar de Enviado. El WhatsApp avisa que ya puede pasar a retirarlo.
 

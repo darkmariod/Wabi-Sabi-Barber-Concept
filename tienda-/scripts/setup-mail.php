@@ -11,7 +11,7 @@
  *
  * Usage (interactive, so the password is typed, not passed as an argument):
  *   docker compose exec -it -u www-data prestashop php /opt/natufitness/scripts/setup-mail.php [gmail]
- * Default Gmail: natufitness4@gmail.com
+ * Default Gmail: natufitness@gmail.com (the owner's account)
  */
 
 if (PHP_SAPI !== 'cli') {
@@ -22,7 +22,7 @@ $_SERVER['REQUEST_METHOD'] = 'GET';
 $_SERVER['HTTP_HOST'] = getenv('PS_DOMAIN') ?: 'localhost';
 require '/var/www/html/config/config.inc.php';
 
-const DEFAULT_GMAIL = 'natufitness4@gmail.com';
+const DEFAULT_GMAIL = 'natufitness@gmail.com';
 const SMTP_SERVER = 'smtp.gmail.com';
 const SMTP_PORT = 587;
 const SMTP_ENCRYPTION = 'tls';
