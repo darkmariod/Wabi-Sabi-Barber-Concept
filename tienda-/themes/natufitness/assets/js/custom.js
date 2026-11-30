@@ -251,3 +251,43 @@
     init();
   }
 })();
+
+// WhatsApp links (wa.me): on phones open the WhatsApp app directly in the same page, without
+// leaving an empty browser tab behind. If the app is not installed, fall back to wa.me after
+// a moment. On computers the link keeps opening WhatsApp Web / Desktop in a new tab.
+(function () {
+  var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+  if (!isPhone) {
+    return;
+  }
+  window.nfGoTo = window.nfGoTo || function (url) { window.location.href = url; };
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[href*="wa.me/"], a[href*="api.whatsapp.com/send"]');
+    if (!link) {
+      return;
+    }
+    var url;
+    try {
+      url = new URL(link.href, window.location.href);
+    } catch (e) {
+      return;
+    }
+    var phone = url.hostname === 'wa.me' ? url.pathname.replace(/\D/g, '') : (url.searchParams.get('phone') || '').replace(/\D/g, '');
+    var text = url.searchParams.get('text') || '';
+    var appUrl = 'whatsapp://send?' + (phone ? 'phone=' + phone : '') + (text ? (phone ? '&' : '') + 'text=' + encodeURIComponent(text) : '');
+    event.preventDefault();
+    var fallback = window.setTimeout(function () {
+      if (!document.hidden) {
+        window.nfGoTo(link.href);
+      }
+    }, 1500);
+    document.addEventListener('visibilitychange', function onHide() {
+      if (document.hidden) {
+        window.clearTimeout(fallback);
+        document.removeEventListener('visibilitychange', onHide);
+      }
+    });
+    window.nfGoTo(appUrl);
+  }, true);
+})();
