@@ -1,0 +1,13 @@
+{
+  "name": "natufitness-e2e",
+  "private": true,
+  "description": "End-to-end checks of the NatuFitness store (storefront, checkout, owner panel).",
+  "scripts": {
+    "store": "node store.js",
+    "checkout": "node checkout.js",
+    "panel": "node panel.js"
+  },
+  "dependencies": {
+    "playwright-core": "1.57.0"
+  }
+}
