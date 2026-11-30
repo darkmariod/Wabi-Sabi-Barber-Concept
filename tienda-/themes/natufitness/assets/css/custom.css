@@ -815,3 +815,8 @@ body#checkout #order-summary-content .step-edit, body#checkout section.checkout-
 /* Product names in listings: classic's gray (#7a7a7a, 4.29:1) fails WCAG AA. */
 #products .product-miniature .product-title a,
 .product-miniature .nf-card__title a { color: var(--nf-text); }
+
+/* Product page "15% de descuento" badge: keep white text on the red badge (a navy price rule won). */
+.product-prices .has-discount .discount,
+.product-prices .discount.discount-percentage,
+.product-prices .discount.discount-amount { color: #fff; }
