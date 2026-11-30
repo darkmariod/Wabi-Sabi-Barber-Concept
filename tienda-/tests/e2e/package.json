@@ -8,6 +8,7 @@
     "panel": "node panel.js"
   },
   "dependencies": {
+    "axe-core": "^4.10.2",
     "playwright-core": "1.57.0"
   }
 }
