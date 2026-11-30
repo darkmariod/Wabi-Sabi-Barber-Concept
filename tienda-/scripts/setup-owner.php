@@ -11,10 +11,12 @@
  *    Use --password=- to type it hidden in the terminal.)
  *
  * Remove demo/test orders and customers (local cleanup, only with the explicit flag):
- *   --purge-demo-orders [--dry-run]
- *   Deletes ALL orders, plus the demo customer pub@prestashop.com and the guest test
- *   customers (emails ending in @natufitness.test or test-t4-*@example.com), with their
- *   carts and addresses. --dry-run only prints what would be deleted.
+ *   --purge-demo-orders [--dry-run] [--all-orders]
+ *   Deletes the orders of test customers only: the demo customer pub@prestashop.com and the
+ *   guest test customers (emails ending in @natufitness.test, test-t4-*@example.com, or a
+ *   "+prueba" alias such as name+prueba@gmail.com), with their carts and addresses.
+ *   Real customers' orders are never touched. --dry-run only prints what would be deleted.
+ *   --all-orders also deletes every other order (only for a store that never sold for real).
  *
  * Usage (always as www-data):
  *   docker compose exec -u www-data prestashop php /opt/natufitness/scripts/setup-owner.php
@@ -27,7 +29,7 @@ if (PHP_SAPI !== 'cli') {
     exit("CLI only\n");
 }
 
-$options = getopt('', ['email:', 'firstname:', 'lastname:', 'password:', 'purge-demo-orders', 'dry-run', 'help']);
+$options = getopt('', ['email:', 'firstname:', 'lastname:', 'password:', 'purge-demo-orders', 'dry-run', 'all-orders', 'help']);
 if (isset($options['help'])) {
     $doc = file_get_contents(__FILE__);
     preg_match('#/\*\*(.*?)\*/#s', $doc, $match);
@@ -40,7 +42,9 @@ $_SERVER['HTTP_HOST'] = getenv('PS_DOMAIN') ?: 'localhost';
 require '/var/www/html/config/config.inc.php';
 
 const DEMO_CUSTOMER_EMAIL = 'pub@prestashop.com';
-const TEST_GUEST_EMAIL_PATTERNS = ['%@natufitness.test', 'test-t4-%@example.com'];
+// Test purchases: automated tests use @natufitness.test; people testing with a real inbox use a
+// Gmail alias with "+prueba" (e.g. name+prueba@gmail.com), which still receives the emails.
+const TEST_GUEST_EMAIL_PATTERNS = ['%@natufitness.test', 'test-t4-%@example.com', '%+prueba%@%'];
 
 function out(string $msg): void
 {
@@ -179,7 +183,6 @@ if (!isset($options['purge-demo-orders'])) {
 
 $db = Db::getInstance();
 $dryRun = isset($options['dry-run']);
-$orders = $db->executeS('SELECT id_order, reference, id_customer, total_paid, id_currency FROM `' . _DB_PREFIX_ . 'orders` ORDER BY id_order') ?: [];
 $guestConditions = [];
 foreach (TEST_GUEST_EMAIL_PATTERNS as $pattern) {
     $guestConditions[] = 'email LIKE "' . pSQL($pattern) . '"';
@@ -191,6 +194,9 @@ $customers = $db->executeS(
     . ' ORDER BY id_customer'
 ) ?: [];
 $customerIds = array_map('intval', array_column($customers, 'id_customer'));
+// Only test customers' orders, unless --all-orders is given explicitly.
+$orderWhere = isset($options['all-orders']) ? '1' : ($customerIds ? 'id_customer IN (' . implode(',', $customerIds) . ')' : '0');
+$orders = $db->executeS('SELECT id_order, reference, id_customer, total_paid, id_currency FROM `' . _DB_PREFIX_ . 'orders` WHERE ' . $orderWhere . ' ORDER BY id_order') ?: [];
 $addressCount = $customerIds ? (int) $db->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'address` WHERE id_customer IN (' . implode(',', $customerIds) . ')') : 0;
 $cartCount = $customerIds ? (int) $db->getValue('SELECT COUNT(*) FROM `' . _DB_PREFIX_ . 'cart` WHERE id_customer IN (' . implode(',', $customerIds) . ')') : 0;
 
