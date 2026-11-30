@@ -27,7 +27,7 @@ const SIZES = { desktop: { width: 1440, height: 900 }, android: { width: 360, he
   await step('customer details', async () => {
     const f = p.locator('#customer-form');
     await f.locator('[name=firstname]').fill('Cliente'); await f.locator('[name=lastname]').fill('Prueba');
-    await f.locator('[name=email]').fill(`qa-${Date.now()}@natufitness.test`);
+    await f.locator('[name=email]').fill(process.env.EMAIL || `qa-${Date.now()}@natufitness.test`);
     for (const cb of await f.locator('input[type=checkbox][required]').all()) await cb.check();
     await f.locator('button[name=continue]').click();
     await p.waitForSelector('[name=address1]', { timeout: 15000 });
