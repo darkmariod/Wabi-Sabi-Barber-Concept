@@ -27,7 +27,7 @@
 
   <ul class="nfp-list nfp-catalog-list">
     {foreach $nf_catalogs as $c}
-      <li class="nfp-item nfp-catalog{if !$c.active} is-hidden{/if}" style="--nfp-level: {$c.level|intval};">
+      <li class="nfp-item nfp-catalog{if $c.level} nfp-catalog--sub{/if}{if !$c.active} is-hidden{/if}" style="--nfp-level: {$c.level|intval};">
         <div class="nfp-item__info">
           <strong class="nfp-item__name">{if $c.level}<span class="nfp-muted" aria-hidden="true">↳ </span>{/if}{$c.name|escape:'html':'UTF-8'}</strong>
           <div class="nfp-item__meta">
@@ -40,11 +40,11 @@
             {if $c.children}<span class="nfp-muted">· {l s='%n% subcatálogos' sprintf=['%n%' => $c.children] d='Modules.Nfpanel.Admin'}</span>{/if}
           </div>
           <div class="nfp-catalog__link">
-            <a href="{$c.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener">{$c.url|escape:'html':'UTF-8'}</a>
+            <a href="{$c.url|escape:'html':'UTF-8'}" target="_blank" rel="noopener" title="{$c.url|escape:'html':'UTF-8'}">{$c.url|escape:'html':'UTF-8'}</a>
             <button class="nfp-btn nfp-btn--ghost nfp-btn--small js-nfp-copy" type="button" data-copy="{$c.url|escape:'html':'UTF-8'}"><i class="material-icons" aria-hidden="true">content_copy</i>{l s='Copiar enlace' d='Modules.Nfpanel.Admin'}</button>
           </div>
           <details class="nfp-catalog__rename">
-            <summary>{l s='Cambiar nombre' d='Modules.Nfpanel.Admin'}</summary>
+            <summary><i class="material-icons" aria-hidden="true">edit</i>{l s='Cambiar nombre' d='Modules.Nfpanel.Admin'}</summary>
             <form class="nfp-inline-form" method="post" action="{$nf_base_url|escape:'html':'UTF-8'}&amp;section=catalogs">
               <input type="hidden" name="token" value="{$nf_token|escape:'html':'UTF-8'}">
               <input type="hidden" name="nf_action" value="rename_catalog">
@@ -71,6 +71,8 @@
               <input type="hidden" name="id" value="{$c.id|intval}">
               <button class="nfp-btn nfp-btn--danger" type="submit"><i class="material-icons" aria-hidden="true">delete</i>{l s='Eliminar' d='Modules.Nfpanel.Admin'}</button>
             </form>
+          {else}
+            <span class="nfp-slot" aria-hidden="true"></span>
           {/if}
         </div>
       </li>

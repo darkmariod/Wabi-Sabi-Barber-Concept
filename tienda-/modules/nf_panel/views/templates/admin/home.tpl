@@ -51,8 +51,10 @@
                   <input type="hidden" name="nf_action" value="move_banner">
                   <input type="hidden" name="id" value="{$b.id|intval}">
                   <input type="hidden" name="direction" value="{$m[1]|intval}">
-                  <button class="nfp-btn nfp-btn--ghost" type="submit" title="{$m[3]}"><i class="material-icons" aria-hidden="true">{$m[2]}</i>{$m[3]}</button>
+                  <button class="nfp-btn nfp-btn--ghost nfp-btn--icon" type="submit" title="{$m[3]}" aria-label="{$m[3]}"><i class="material-icons" aria-hidden="true">{$m[2]}</i></button>
                 </form>
+              {else}
+                <span class="nfp-slot" aria-hidden="true"></span>
               {/if}
             {/foreach}
             <form method="post" action="{$nf_base_url|escape:'html':'UTF-8'}&amp;section=home">
@@ -84,7 +86,7 @@
   {if !$nf_promos}
     <div class="nfp-empty">{l s='No hay productos en promociones de la portada.' d='Modules.Nfpanel.Admin'}</div>
   {else}
-    <ul class="nfp-list">
+    <ul class="nfp-list nfp-list--promos">
       {foreach $nf_promos as $p}
         <li class="nfp-item{if !$p.active} is-hidden{/if}">
           <div class="nfp-item__thumb">

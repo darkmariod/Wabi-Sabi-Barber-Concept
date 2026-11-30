@@ -33,7 +33,7 @@
     {/if}
   </div>
 {else}
-  <ul class="nfp-list">
+  <ul class="nfp-list nfp-list--products">
     {foreach $nf_products as $p}
       <li class="nfp-item{if !$p.active} is-hidden{/if}">
         <div class="nfp-item__thumb">
@@ -69,7 +69,9 @@
         <div class="nfp-item__actions">
           {if $p.has_combinations}
             {if $p.native_url}
-              <a class="nfp-btn nfp-btn--primary" href="{$p.native_url|escape:'html':'UTF-8'}">{l s='Editor completo' d='Modules.Nfpanel.Admin'}</a>
+              <a class="nfp-btn nfp-btn--primary" href="{$p.native_url|escape:'html':'UTF-8'}"><i class="material-icons" aria-hidden="true">tune</i>{l s='Editor completo' d='Modules.Nfpanel.Admin'}</a>
+            {else}
+              <span class="nfp-slot" aria-hidden="true"></span>
             {/if}
           {else}
             <a class="nfp-btn nfp-btn--primary" href="{$nf_base_url|escape:'html':'UTF-8'}&amp;section=products&amp;edit={$p.id|intval}">
