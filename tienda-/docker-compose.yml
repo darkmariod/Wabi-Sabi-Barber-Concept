@@ -47,6 +47,7 @@ services:
       - ./modules/nf_deuna:/var/www/html/modules/nf_deuna
       - ./modules/nf_panel:/var/www/html/modules/nf_panel
       - ./modules/nf_orderalerts:/var/www/html/modules/nf_orderalerts
+      - ./deploy/apache-security.conf:/etc/apache2/conf-enabled/zz-natufitness-security.conf:ro
 
 volumes:
   db_data:

@@ -17,6 +17,8 @@ RUN find /var/www/html -mindepth 1 -delete
 ADD html.tar.gz /var/www/html/
 # Maintenance scripts (change-domain.php, setup-owner.php, setup-mail.php, ...).
 COPY --chmod=755 scripts/ /opt/natufitness/scripts/
+# Security headers and no server version (same file the VPS compose mounts).
+COPY apache-security.conf /etc/apache2/conf-enabled/zz-natufitness-security.conf
 # Runs on every start, before Apache (see /tmp/docker_run.sh in the base image).
 COPY --chmod=755 init-natufitness.sh /tmp/init-scripts/10-natufitness.sh
 

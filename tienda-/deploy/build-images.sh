@@ -25,7 +25,7 @@ done
 gunzip -c "$BUILD_DIR/db.sql.gz" | tail -1 | grep -q 'Dump completed' || { echo "FAILED: incomplete dump" >&2; exit 1; }
 
 echo "==> Preparing build context"
-cp "$REPO_DIR/deploy/image/Dockerfile.web" "$REPO_DIR/deploy/image/Dockerfile.db" "$REPO_DIR/deploy/image/init-natufitness.sh" "$BUILD_DIR/"
+cp "$REPO_DIR/deploy/image/Dockerfile.web" "$REPO_DIR/deploy/image/Dockerfile.db" "$REPO_DIR/deploy/image/init-natufitness.sh" "$REPO_DIR/deploy/apache-security.conf" "$BUILD_DIR/"
 rm -rf "$BUILD_DIR/scripts" && mkdir -p "$BUILD_DIR/scripts"
 for f in "$REPO_DIR"/scripts/*.php "$REPO_DIR"/scripts/*.sh; do cp "$f" "$BUILD_DIR/scripts/"; done
 
