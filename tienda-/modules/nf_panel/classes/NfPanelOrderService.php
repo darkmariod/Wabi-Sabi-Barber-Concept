@@ -1,7 +1,8 @@
 <?php
 /**
- * Order operations for the "Mi Tienda" panel: filtered order cards and
- * one-tap state changes through the core OrderHistory flow.
+ * Order operations for the "Mi Tienda" panel: filtered order cards, one-tap state changes
+ * through the core OrderHistory flow (which sends the customer email), the courier tracking
+ * number on "Enviado", and a WhatsApp link with a message for the order's current state.
  *
  * Button → native order state:
  *   paid      "Pago recibido"        → PS_OS_PAYMENT     (Pago aceptado)
@@ -92,7 +93,7 @@ class NfPanelOrderService
      *
      * @return string|null user-facing error, null on success
      */
-    public function changeState(int $idOrder, string $action): ?string
+    public function changeState(int $idOrder, string $action, string $tracking = ''): ?string
     {
         $translator = $this->context->getTranslator();
         $order = new Order($idOrder);
@@ -101,6 +102,13 @@ class NfPanelOrderService
         }
         if (!in_array($action, $this->availableActions($order), true)) {
             return $translator->trans('Esta acción ya no está disponible para el pedido %ref%.', ['%ref%' => $order->reference], 'Modules.Nfpanel.Admin');
+        }
+        $tracking = trim($tracking);
+        if ($action === 'shipped' && $tracking !== '') {
+            if (Tools::strlen($tracking) > 64 || !Validate::isTrackingNumber($tracking)) {
+                return $translator->trans('El número de guía no es válido. Usa solo letras, números y guiones.', [], 'Modules.Nfpanel.Admin');
+            }
+            $this->saveTrackingNumber($order, $tracking);
         }
         $stateId = (int) Configuration::get(self::ACTION_STATE_CONFIG[$action]);
         $orderState = new OrderState($stateId);
@@ -114,9 +122,16 @@ class NfPanelOrderService
         $history->changeIdOrderState($stateId, $order, !$order->hasInvoice());
 
         $templateVars = [];
-        if ($stateId === (int) Configuration::get('PS_OS_SHIPPING') && $order->getShippingNumber()) {
+        if ($stateId === (int) Configuration::get('PS_OS_SHIPPING')) {
+            // Used by the theme's "shipped" email (themes/natufitness/mails/es/shipped.*).
+            $number = trim((string) $order->getShippingNumber());
             $carrier = new Carrier((int) $order->id_carrier, (int) $order->id_lang);
-            $templateVars = ['{followup}' => str_replace('@', $order->getShippingNumber(), (string) $carrier->url)];
+            $followup = $number !== '' ? str_replace('@', rawurlencode($number), (string) $carrier->url) : '';
+            $templateVars = [
+                '{followup}' => $followup,
+                '{tracking_info}' => $number === '' ? '' : $translator->trans('Número de guía: %guia%', ['%guia%' => $number], 'Modules.Nfpanel.Admin')
+                    . ($followup !== '' && strpos($followup, $number) !== false ? ' · ' . $followup : ''),
+            ];
         }
 
         $this->lastEmailFailed = false;
@@ -138,6 +153,68 @@ class NfPanelOrderService
         }
 
         return null;
+    }
+
+    /** Stores the courier tracking number (guía) on the order, like the core "Shipping" tab. */
+    private function saveTrackingNumber(Order $order, string $tracking): void
+    {
+        $idOrderCarrier = (int) $order->getIdOrderCarrier();
+        if ($idOrderCarrier) {
+            $orderCarrier = new OrderCarrier($idOrderCarrier);
+            $orderCarrier->tracking_number = $tracking;
+            $orderCarrier->update();
+        }
+        $order->shipping_number = $tracking;
+        $order->update();
+    }
+
+    /**
+     * WhatsApp text for the customer, matching the order's current state, so the owner only
+     * has to tap "Enviar" in WhatsApp (wa.me link, no API and no cost).
+     */
+    private function whatsappMessage(Order $order, Customer $customer, string $total, bool $pickup, string $tracking): string
+    {
+        $t = $this->context->getTranslator();
+        $d = 'Modules.Nfpanel.Admin';
+        $p = ['%name%' => $customer->firstname, '%shop%' => (string) Configuration::get('PS_SHOP_NAME'), '%ref%' => $order->reference, '%total%' => $total];
+        $state = (int) $order->current_state;
+        $is = function (string $config) use ($state): bool {
+            return $state === (int) Configuration::get($config);
+        };
+        $orderState = $state ? new OrderState($state) : null;
+
+        if ($is('PS_OS_SHIPPING')) {
+            $msg = $t->trans('Hola %name%, tu pedido %ref% de %shop% ya fue enviado.', $p, $d);
+            if ($tracking !== '') {
+                $msg .= ' ' . $t->trans('Número de guía: %guia%.', ['%guia%' => $tracking], $d);
+                $carrier = new Carrier((int) $order->id_carrier, (int) $order->id_lang);
+                if (trim((string) $carrier->url) !== '') {
+                    $msg .= ' ' . $t->trans('Rastréalo aquí: %url%', ['%url%' => str_replace('@', rawurlencode($tracking), (string) $carrier->url)], $d);
+                }
+            }
+
+            return $msg . ' ' . $t->trans('¡Gracias por tu compra!', [], $d);
+        }
+        if ($is('PS_OS_PREPARATION') && $pickup) {
+            $address = trim(Configuration::get('PS_SHOP_ADDR1') . ' ' . Configuration::get('PS_SHOP_CITY'));
+
+            return $t->trans('Hola %name%, tu pedido %ref% de %shop% ya está listo para retirar.', $p, $d)
+                . ($address !== '' ? ' ' . $t->trans('Te esperamos en %address%.', ['%address%' => $address], $d) : '');
+        }
+        if ($is('PS_OS_DELIVERED')) {
+            return $t->trans('Hola %name%, tu pedido %ref% de %shop% fue entregado. ¡Gracias por tu compra! Cualquier duda, escríbenos por aquí.', $p, $d);
+        }
+        if ($is('PS_OS_CANCELED')) {
+            return $t->trans('Hola %name%, te escribimos de %shop%: tu pedido %ref% fue cancelado. Si tienes dudas, respóndenos por aquí.', $p, $d);
+        }
+        if ($is('PS_OS_REFUND')) {
+            return $t->trans('Hola %name%, registramos la devolución de tu pedido %ref% de %shop%. Te contamos los siguientes pasos por aquí.', $p, $d);
+        }
+        if ($orderState && Validate::isLoadedObject($orderState) && $orderState->paid) {
+            return $t->trans('Hola %name%, confirmamos el pago de tu pedido %ref% (%total%) en %shop%. Ya lo estamos preparando.', $p, $d);
+        }
+
+        return $t->trans('Hola %name%, recibimos tu pedido %ref% por %total% en %shop%. Para confirmarlo, haz la transferencia y envíanos el comprobante por aquí. ¡Gracias!', $p, $d);
     }
 
     public function isPickup(Order $order): bool
@@ -222,12 +299,10 @@ class NfPanelOrderService
 
         $customerName = trim($customer->firstname . ' ' . $customer->lastname);
         $whatsapp = self::normalizePhone($phone);
-        $shopName = (string) Configuration::get('PS_SHOP_NAME');
-        $greeting = $this->context->getTranslator()->trans(
-            'Hola %name%, te escribimos de %shop% sobre tu pedido %ref%.',
-            ['%name%' => $customer->firstname, '%shop%' => $shopName, '%ref%' => $order->reference],
-            'Modules.Nfpanel.Admin'
-        );
+        $total = Tools::getContextLocale($this->context)->formatPrice((float) $order->total_paid_tax_incl, $currency->iso_code ?: 'USD');
+        $pickup = $this->isPickup($order);
+        $tracking = trim((string) $order->getShippingNumber());
+        $message = $this->whatsappMessage($order, $customer, $total, $pickup, $tracking);
 
         return [
             'id' => (int) $order->id,
@@ -235,10 +310,12 @@ class NfPanelOrderService
             'date' => Tools::displayDate($order->date_add, true),
             'customer' => $customerName,
             'phone' => $phone,
-            'whatsapp_url' => $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode($greeting) : null,
-            'total' => Tools::getContextLocale($this->context)->formatPrice((float) $order->total_paid_tax_incl, $currency->iso_code ?: 'USD'),
+            'whatsapp_url' => $whatsapp ? 'https://wa.me/' . $whatsapp . '?text=' . rawurlencode($message) : null,
+            'whatsapp_text' => $message,
+            'total' => $total,
             'payment' => (string) $order->payment,
-            'pickup' => $this->isPickup($order),
+            'pickup' => $pickup,
+            'tracking' => $tracking,
             'carrier' => Validate::isLoadedObject($carrier) ? (string) $carrier->name : '',
             'state_name' => $state && Validate::isLoadedObject($state) ? (string) $state->name : '',
             'state_color' => $state && Validate::isLoadedObject($state) && Validate::isColor($state->color) ? (string) $state->color : '#6c757d',

@@ -1,0 +1,11 @@
+¡Tu pedido va en camino!
+
+Hola {firstname} {lastname}:
+
+Tu pedido {order_name} ya fue enviado. Te llegará en 24 a 72 horas hábiles.
+
+{tracking_info}
+
+Si tienes alguna duda sobre tu envío, respóndenos por WhatsApp y te ayudamos.
+
+{shop_url}

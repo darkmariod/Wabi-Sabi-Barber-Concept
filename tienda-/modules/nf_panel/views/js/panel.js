@@ -52,3 +52,11 @@ document.addEventListener('click', function (event) {
     window.prompt('Copia este enlace:', url);
   }
 });
+
+// After a state change, bring the order with the WhatsApp notice into view.
+(function () {
+  var card = document.querySelector('.nfp-order.is-notify');
+  if (card && card.scrollIntoView) {
+    card.scrollIntoView({ block: 'start' });
+  }
+})();

@@ -151,17 +151,23 @@ class AdminNfPanelController extends ModuleAdminController
             return false;
         }
         $service = new NfPanelOrderService($this->context);
-        $error = $service->changeState((int) Tools::getValue('id_order'), (string) Tools::getValue('state_action'));
+        $idOrder = (int) Tools::getValue('id_order');
+        $error = $service->changeState($idOrder, (string) Tools::getValue('state_action'), (string) Tools::getValue('tracking'));
         if ($error !== null) {
             $this->errors[] = $error;
 
             return false;
         }
+        // Show the list where the order now is, so its WhatsApp notice is visible.
+        $action = (string) Tools::getValue('state_action');
+        $filter = ['delivered' => 'delivered', 'cancel' => 'cancelled', 'refund' => 'all'][$action] ?? (string) Tools::getValue('filter');
         $this->redirectToPanel([
             'section' => 'orders',
-            'filter' => (string) Tools::getValue('filter'),
-            'p' => (int) Tools::getValue('p'),
+            'filter' => $filter,
+            'p' => $filter === (string) Tools::getValue('filter') ? (int) Tools::getValue('p') : 0,
             'msg' => $service->lastEmailFailed ? 'order_nomail' : 'order',
+            // Highlights this order's WhatsApp button so the owner can notify the customer right away.
+            'notify' => $idOrder,
         ]);
     }
 

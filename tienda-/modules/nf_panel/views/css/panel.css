@@ -214,3 +214,13 @@
   .nfp .nfp-catalog-list .nfp-item { margin-left: calc(var(--nfp-level, 0) * 12px); }
   .nfp .nfp-catalog-list .nfp-item__actions { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
 }
+
+/* Orders: tracking number on "Enviado" and the WhatsApp notice after a state change */
+.nfp-order__actions form:has(.nfp-tracking) { grid-column: 1 / -1; display: grid; gap: 6px; }
+.nfp-tracking { display: grid; gap: 4px; margin: 0; font-size: 14px; font-weight: 600; }
+.nfp-tracking input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--nfp-border); border-radius: 8px; font-size: 16px; }
+.nfp-order.is-notify { border-color: #25d366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.25); scroll-margin-top: 120px; }
+.nfp-notify { margin: 0 12px 12px; padding: 12px; background: #effbf3; border: 1px solid #bfeccf; border-radius: 10px; display: grid; gap: 8px; }
+.nfp-notify p { margin: 0; font-weight: 600; }
+.nfp-notify blockquote { margin: 0; padding: 8px 12px; background: #fff; border-left: 4px solid #25d366; border-radius: 6px; font-size: 14px; white-space: pre-line; }
+.nfp-notify .nfp-btn { width: 100%; }
