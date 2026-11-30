@@ -4,10 +4,12 @@
   --nf-brand: #17507d;
   --nf-brand-dark: #0f3a5c;
   --nf-accent: #6cbf3c;
-  --nf-accent-dark: #4e9a26;
+  --nf-accent-dark: #2f7a1f;     /* green text on white: 5.35:1 */
   --nf-gray-bg: #e6e6e6;
   --nf-text: #222;
-  --nf-muted: #888;
+  --nf-muted: #666;             /* 5.74:1 on white */
+  --nf-accent-strong: #2f7a1f;   /* green for button backgrounds: white text 5.35:1 */
+  --nf-accent-strong-dark: #24611a; /* hover: white text 7.50:1 */
   /* Montserrat for all text (like syf.ec); system fonts only as fallback while it loads. */
   --nf-font: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --nf-font-display: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
@@ -20,8 +22,8 @@ body input, body select, body textarea, body button { font-family: var(--nf-font
 a { color: var(--nf-brand); }
 a:hover, a:focus { color: var(--nf-brand-dark); }
 
-.btn-primary { background-color: var(--nf-accent); border-color: transparent; }
-.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: var(--nf-accent-dark); border-color: transparent; }
+.btn-primary { background-color: var(--nf-accent-strong); border-color: transparent; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active { background-color: var(--nf-accent-strong-dark); border-color: transparent; }
 
 /* ---------- Header ---------- */
 #header { background: #fff; box-shadow: none; color: var(--nf-text); }
@@ -61,7 +63,7 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
 #header .nf-cart .blockcart.active a:hover { color: #222; }
 .nf-cart__count {
   position: absolute; top: -8px; right: -9px; width: 16px; height: 16px; border-radius: 50%;
-  background: var(--nf-accent); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
+  background: var(--nf-accent-strong); color: #fff; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center;
 }
 #header .nf-cart .cart-products-count { color: #fff; }
 
@@ -162,7 +164,7 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
 .nf-empty { text-align: center; color: #555; padding: 0 16px; }
 
 /* Product carousel */
-.nf-promos { padding: 0 40px; }
+.nf-promos, .nf-bestsellers { padding: 0 40px; }
 .nf-carousel__track {
   display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   scrollbar-width: none; padding-bottom: 4px;
@@ -192,10 +194,10 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
 .nf-card__price .regular-price { color: var(--nf-muted); margin-right: 6px; font-size: 13px; }
 .nf-card__price .price { font-weight: 700; }
 .nf-btn-buy {
-  display: block; padding: 10px; border-radius: 22px; background: var(--nf-accent); color: #fff;
+  display: block; padding: 10px; border-radius: 22px; background: var(--nf-accent-strong); color: #fff;
   font-size: 12px; font-weight: 700; text-align: center;
 }
-.nf-btn-buy:hover, .nf-btn-buy:focus { background: var(--nf-accent-dark); color: #fff; text-decoration: none; }
+.nf-btn-buy:hover, .nf-btn-buy:focus { background: var(--nf-accent-strong-dark); color: #fff; text-decoration: none; }
 .nf-btn-buy--inline { display: inline-block; padding: 10px 28px; }
 .product-miniature.nf-card .product-flags { left: 8px; top: 8px; }
 .product-miniature.nf-card .product-flag { border-radius: 3px; font-size: 11px; font-weight: 700; padding: 3px 8px; min-height: 0; margin-top: 4px; }
@@ -231,7 +233,7 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
   display: flex; flex-direction: column; justify-content: flex-end; min-height: 300px; padding: 40px 30px;
   background: linear-gradient(160deg, #0b2a44, #17507d); color: #fff;
 }
-.nf-footer__left h4 { margin: 0 0 14px; font-size: 20px; font-weight: 700; color: #fff; }
+.nf-footer__left .nf-footer__heading { margin: 0 0 14px; font-size: 20px; font-weight: 700; color: #fff; }
 .nf-socials { display: flex; gap: 12px; }
 .nf-socials a { width: 34px; height: 34px; border-radius: 6px; background: #fff; color: var(--nf-brand); display: grid; place-items: center; }
 .nf-socials a:hover { color: var(--nf-accent-dark); }
@@ -241,7 +243,7 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
   background: var(--nf-gray-bg); font-size: 15px;
 }
 .nf-footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 32px; }
-.nf-footer__col h5 { margin: 0 0 16px; font-family: var(--nf-font-display); font-size: 18px; line-height: 1.2; font-weight: 700; color: var(--nf-brand); text-transform: none; }
+.nf-footer__col .nf-footer__col-title { margin: 0 0 16px; font-family: var(--nf-font-display); font-size: 18px; line-height: 1.2; font-weight: 700; color: var(--nf-brand); text-transform: none; }
 .nf-footer__col ul { margin: 0; padding: 0; list-style: none; }
 .nf-footer__col li { margin: 0 0 12px; color: #333; line-height: 1.3; }
 .nf-footer__col a { color: #333; }
@@ -292,7 +294,7 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
   .nf-hero__arrow--next { right: 10px; }
 
   .nf-section-title, #main .nf-section-title { margin: 32px 0 16px; font-size: 1.5rem; }
-  .nf-promos { padding: 0 16px; }
+  .nf-promos, .nf-bestsellers { padding: 0 16px; }
   .nf-carousel__track { gap: 14px; }
   .nf-carousel__track > .nf-carousel__item { flex-basis: calc((100% - 14px) / 2); }
   .nf-card__image { min-height: 150px; }
@@ -328,9 +330,9 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
 .nf-btn-whatsapp {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   margin-top: 8px; padding: 12px 26px; border-radius: 999px;
-  background: var(--nf-accent); color: #fff; font-weight: 700; text-decoration: none;
+  background: var(--nf-accent-strong); color: #fff; font-weight: 700; text-decoration: none;
 }
-.nf-btn-whatsapp:hover, .nf-btn-whatsapp:focus { background: var(--nf-accent-dark); color: #fff; text-decoration: none; }
+.nf-btn-whatsapp:hover, .nf-btn-whatsapp:focus { background: var(--nf-accent-strong-dark); color: #fff; text-decoration: none; }
 @media (max-width: 575px) {
   .nf-pay-return__qr { margin: 0 auto; }
   .nf-btn-whatsapp { width: 100%; }
@@ -369,8 +371,9 @@ a:hover, a:focus { color: var(--nf-brand-dark); }
 .nf-hero__slide.is-active .nf-hero__text > *:nth-child(4) { animation-delay: .36s; }
 
 /* Sections fade up on scroll (class added by custom.js) */
-.nf-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
-.nf-reveal.is-visible { opacity: 1; transform: none; }
+/* Slide only, no fade: half-transparent text would fail contrast while it animates. */
+.nf-reveal { transform: translateY(28px); transition: transform .7s ease; }
+.nf-reveal.is-visible { transform: none; }
 
 /* Product cards: lift and zoom the photo on hover */
 .product-miniature.nf-card { transition: transform .3s ease, box-shadow .3s ease; }
@@ -410,7 +413,7 @@ h1, h2, .nf-section-title, .nf-hero__title { font-weight: 800; }
 .nf-cookies__actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .nf-cookies__btn {
   border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 700; font-size: 12px; cursor: pointer;
-  background: var(--nf-accent); color: #fff; font-family: var(--nf-font-display);
+  background: var(--nf-accent-strong); color: #fff; font-family: var(--nf-font-display);
 }
 .nf-cookies__btn--ghost { background: #eef1f3; color: var(--nf-text); }
 .nf-footer__copy a { color: var(--nf-brand); font-weight: 700; }
@@ -433,7 +436,7 @@ h1, h2, .nf-section-title, .nf-hero__title { font-weight: 800; }
     linear-gradient(to top, rgba(8, 20, 32, .85) 0%, rgba(8, 20, 32, .35) 55%, rgba(8, 20, 32, .15) 100%),
     url("../img/footer-local.jpg") center / cover no-repeat;
 }
-.nf-footer__left h4 { font-family: var(--nf-font-display); font-size: 22px; text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+.nf-footer__left .nf-footer__heading { font-family: var(--nf-font-display); font-size: 22px; text-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
 .nf-socials a { width: 36px; height: 36px; color: #111; transition: transform .2s ease, color .2s ease; }
 .nf-socials a:hover { color: var(--nf-brand); transform: translateY(-2px); }
 @media (max-width: 767px) { .nf-footer__left { min-height: 240px; } }
@@ -680,7 +683,7 @@ h1, h2, .nf-section-title, .nf-hero__title { font-weight: 800; }
 @media (max-width: 767px) { .nf-trust { margin: 10px 16px 0; gap: 6px 16px; font-size: 12px; } }
 
 /* ---------- Footer bank logos open the payment dialog ---------- */
-.nf-footer__banks small { color: #777; }
+.nf-footer__banks small { color: #555; } /* 5.97:1 on the #e6e6e6 footer */
 .nf-banks__btn { display: inline-grid; place-items: center; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
 .nf-banks__btn:hover, .nf-banks__btn:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .18); outline: none; }
 .nf-banks__btn--deuna { width: 40px; height: 40px; background: #ffdd00; color: #1d2a6b; font-size: 9px; font-weight: 800; line-height: 1.1; }
@@ -760,3 +763,55 @@ body.modal-open .nf-whatsapp { display: none; } /* never cover the modal buttons
 #checkout-personal-information-step .nav-inline,
 #checkout-personal-information-step .form-informations,
 #checkout-personal-information-step .form-group:has(#field-password) { display: none; }
+
+/* Product page on phones: details block aligned with the rest of the page (classic adds side margins). */
+@media (max-width: 767px) {
+  #product .tabs { margin: 24px 0 0; padding: 16px 0 0; box-shadow: none; background: transparent; }
+  #product .tabs .nav-tabs { margin: 0; }
+}
+
+/* ---------- Accessibility (WCAG 2.1 AA): contrast for classic's gray (#7a7a7a) and cyan (#24b9d7) ---------- */
+/* Gray text: #555 is 7.46:1 on white, 6.90:1 on the #f6f6f6 inputs. */
+.breadcrumb li span, .breadcrumb li a,
+.form-control-comment, .tax-shipping-delivery-label, .product-unit-price,
+#js-product-list-top .showing, .products-selection .showing, .products-selection .total-products p,
+.nf-cookies__text, .cart-summary-line .label,
+#search_filters .facet .facet-label a, .custom-checkbox + span, .custom-radio + span { color: #555; }
+#search_filters .facet .facet-label .magnitude, .magnitude { color: #666; } /* 5.74:1 */
+.form-control, .form-control:focus { color: #222; }
+.form-control::placeholder { color: #666; opacity: 1; } /* 5.31:1 on #f6f6f6 */
+/* Struck regular price: 7.00:1 on white. */
+.regular-price, .nf-card__price .regular-price, .product-discount .regular-price { color: #595959; }
+/* Prices and active tabs in brand navy (8.47:1) instead of cyan (2.33:1). */
+.current-price-value, .product-price, .current-price .price, .product-line-info .price,
+.cart-summary-line .value, .product-prices .current-price span { color: var(--nf-brand); }
+.tabs .nav-tabs .nav-link.active, .tabs .nav-tabs .nav-link:hover { color: var(--nf-brand); border-bottom-color: var(--nf-accent); }
+/* Product page flags (cards already have their own): navy "Nuevo", red discount (white 4.70:1). */
+.product-flags li.product-flag { background: var(--nf-brand); color: #fff; }
+.product-flags li.product-flag.discount, .product-flags li.product-flag.on-sale,
+.product-flags li.product-flag.discount-percentage, .product-flags li.product-flag.discount-amount { background: #d93333; }
+/* Contact form file picker button (bootstrap-filestyle). */
+.group-span-filestyle .btn-default, .bootstrap-filestyle .btn-default { background: var(--nf-brand); color: #fff; }
+/* Links inside running text need a non-color cue. */
+.nf-footer__copy a, .nf-checkout-footer a, .nf-checkout-footer__copy a, .form-control-comment a,
+#content p a:not(.btn):not([class*="nf-btn"]), .page-cms p a:not(.btn) { text-decoration: underline; }
+/* Phone tap targets: footer list links at least 24px tall (WCAG 2.2 target size). */
+.nf-footer__col a { display: inline-flex; align-items: center; min-height: 24px; }
+/* Classic paints every paragraph, sort/pagination labels and inactive tabs #7a7a7a (4.29:1). */
+p, .page-content.page-cms ul { color: inherit; }
+.products-sort-order, .sort-by, .pagination, .pagination .disabled, .products-selection .title,
+.tabs .nav-tabs .nav-link, .product-prices .tax-shipping-delivery-label, .product-discount,
+.has-discount .product-unit-price, .product-unit-price, .product-line-grid-body > .product-line-info .unit-price-cart,
+.cart-grid-right .promo-discounts .cart-summary-line .label, body#checkout section.checkout-step small,
+body#checkout #order-summary-content .step-edit, body#checkout section.checkout-step.-reachable.-complete h1 .step-edit,
+.text-muted { color: #555 !important; }
+/* Discounts: classic orange (#f39d72, 2.12:1 with white) -> brand red, white text 4.70:1; discounted price navy. */
+.has-discount .discount, .product-flags li.product-flag.discount, .product-flags li.product-flag.discount-amount,
+.product-flags li.product-flag.discount-percentage, .product-flags li.product-flag.on-sale { background: #d93333; color: #fff; }
+.has-discount.product-price, .has-discount p, .has-discount .current-price-value { color: var(--nf-brand); }
+#products .up .btn-secondary, #products .up .btn-tertiary, .btn-tertiary { color: #555; }
+.breadcrumb li a { display: inline-block; padding: 3px 0; } /* 24px tap height */
+
+/* Product names in listings: classic's gray (#7a7a7a, 4.29:1) fails WCAG AA. */
+#products .product-miniature .product-title a,
+.product-miniature .nf-card__title a { color: var(--nf-text); }

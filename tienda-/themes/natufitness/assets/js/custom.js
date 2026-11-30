@@ -115,6 +115,10 @@
       });
     }, { threshold: 0.12 });
     Array.prototype.forEach.call(sections, function (section) {
+      // Sections already on screen at load are shown as-is (no half-faded text while it animates).
+      if (section.getBoundingClientRect().top < window.innerHeight) {
+        return;
+      }
       section.classList.add('nf-reveal');
       observer.observe(section);
     });
@@ -232,6 +236,54 @@
     });
   }
 
+  // Accessible names for controls that PrestaShop/plugins generate with JS and no text:
+  // quantity spinners (touchspin, product page and cart), faceted price slider handles and
+  // the file picker's read-only text box. Re-applied whenever the DOM changes (ajax cart,
+  // faceted search refresh), so it covers re-rendered markup too.
+  function setLabel(el, label) {
+    if (!el.getAttribute('aria-label')) {
+      el.setAttribute('aria-label', label);
+    }
+  }
+
+  function applyA11yNames() {
+    document.querySelectorAll('.bootstrap-touchspin-up, .js-increase-product-quantity').forEach(function (btn) {
+      setLabel(btn, 'Aumentar cantidad');
+    });
+    document.querySelectorAll('.bootstrap-touchspin-down, .js-decrease-product-quantity').forEach(function (btn) {
+      setLabel(btn, 'Disminuir cantidad');
+    });
+    document.querySelectorAll('.ui-slider').forEach(function (slider) {
+      var facet = slider.closest('.facet');
+      var title = facet && facet.querySelector('.facet-title');
+      var name = title ? title.textContent.trim() : 'Rango';
+      slider.querySelectorAll('.ui-slider-handle').forEach(function (handle, i) {
+        setLabel(handle, name + ': ' + (i === 0 ? 'mínimo' : 'máximo'));
+      });
+    });
+    document.querySelectorAll('.bootstrap-filestyle input[type="text"]').forEach(function (input) {
+      setLabel(input, 'Archivo seleccionado');
+    });
+  }
+
+  function initA11yNames() {
+    var pending = false;
+    applyA11yNames();
+    if (!window.MutationObserver) {
+      return;
+    }
+    new MutationObserver(function () {
+      if (pending) {
+        return;
+      }
+      pending = true;
+      window.requestAnimationFrame(function () {
+        pending = false;
+        applyA11yNames();
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   function safely(fn) {
     try { fn(); } catch (error) { if (window.console) { console.warn('NatuFitness:', error); } }
   }
@@ -241,6 +293,7 @@
     safely(initReveal);
     safely(initMegaMenu);
     safely(initPayDialog);
+    safely(initA11yNames);
     document.querySelectorAll('.js-nf-hero').forEach(function (hero) { safely(function () { initHero(hero); }); });
     document.querySelectorAll('.js-nf-carousel').forEach(function (carousel) { safely(function () { initProductCarousel(carousel); }); });
   }

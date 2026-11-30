@@ -2,7 +2,7 @@
 
 <div class="nf-footer">
   <div class="nf-footer__left">
-    <h4>Conectate con nosotros</h4>
+    <h2 class="nf-footer__heading">Conectate con nosotros</h2>
     <div class="nf-socials">
       {if $nf_facebook_url}
         <a href="{$nf_facebook_url}" target="_blank" rel="noopener" aria-label="Facebook">
@@ -28,14 +28,14 @@
   <div class="nf-footer__right">
     <div class="nf-footer__cols">
       <div class="nf-footer__col">
-        <h5>Ayuda e información</h5>
+        <h3 class="nf-footer__col-title">Ayuda e información</h3>
         <ul>
           <li><a href="{$urls.pages.contact}">Servicio al Cliente</a></li>
           <li><a href="{$urls.pages.stores}">Local Riobamba</a></li>
         </ul>
       </div>
       <div class="nf-footer__col">
-        <h5>Productos</h5>
+        <h3 class="nf-footer__col-title">Productos</h3>
         <ul>
           {widget_block name='ps_mainmenu'}
             {foreach from=$children|default:[] item='nf_node' name='nf_products'}
@@ -47,14 +47,14 @@
         </ul>
       </div>
       <div class="nf-footer__col">
-        <h5>Contacto</h5>
+        <h3 class="nf-footer__col-title">Contacto</h3>
         <ul>
           <li><a href="https://wa.me/{$nf_whatsapp_number}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
           <li><a href="{$link->getCategoryLink(21)}">Promociones</a></li>
         </ul>
       </div>
       <div class="nf-footer__col">
-        <h5>Políticas</h5>
+        <h3 class="nf-footer__col-title">Políticas</h3>
         <ul>
           <li><a href="{$link->getCMSLink(3)}">Términos y condiciones</a></li>
           <li><a href="{$link->getCMSLink(1)}">Políticas de envío</a></li>
