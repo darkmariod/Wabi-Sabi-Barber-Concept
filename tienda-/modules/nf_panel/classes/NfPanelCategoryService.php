@@ -255,6 +255,7 @@ class NfPanelCategoryService
             }, $menu, get_class($menu))();
         }
         Tools::clearSmartyCache();
+        NfPanelMegaMenuService::clearCache();
     }
 
     /** Keeps the sidebar filters (categorías, precio, marca) on every active catalog page. */

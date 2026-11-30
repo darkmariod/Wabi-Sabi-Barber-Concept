@@ -165,6 +165,14 @@
         cat.parentNode.querySelectorAll('.js-nf-mega-cat').forEach(function (c) { c.classList.toggle('is-active', c === cat); });
       }
     });
+    // Keyboard: tabbing onto a top category shows its tiles, like hovering it.
+    document.addEventListener('focusin', function (event) {
+      if (!desktop.matches || !event.target.classList.contains('nf-mega__cat-link')) { return; }
+      var cat = event.target.closest('.js-nf-mega-cat');
+      if (cat && !cat.classList.contains('is-active')) {
+        cat.parentNode.querySelectorAll('.js-nf-mega-cat').forEach(function (c) { c.classList.toggle('is-active', c === cat); });
+      }
+    });
     document.addEventListener('mouseout', function (event) {
       if (!desktop.matches) { return; }
       var item = event.target.closest('.js-nf-mega');

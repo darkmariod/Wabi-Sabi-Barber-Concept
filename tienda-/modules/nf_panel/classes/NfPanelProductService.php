@@ -392,6 +392,7 @@ class NfPanelProductService
     private function refreshStorefrontCache(): void
     {
         Tools::clearCache($this->context->smarty);
+        NfPanelMegaMenuService::clearCache(); // brand chips and recommended products
     }
 
     // --- Prices --------------------------------------------------------------

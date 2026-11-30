@@ -32,7 +32,6 @@
         <ul>
           <li><a href="{$urls.pages.contact}">Servicio al Cliente</a></li>
           <li><a href="{$urls.pages.stores}">Local Riobamba</a></li>
-          <li><a href="{$urls.pages.history}">Historial de pedidos</a></li>
         </ul>
       </div>
       <div class="nf-footer__col">

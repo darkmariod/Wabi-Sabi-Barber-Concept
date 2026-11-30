@@ -28,7 +28,7 @@
         <a class="nf-icon-link hidden-sm-down" href="{$urls.pages.stores}" title="Local Riobamba">
           <svg class="nf-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6"/></svg>
         </a>
-        {widget name='ps_customersignin'}
+        {* No customer accounts: orders are guest checkout and follow-up goes through WhatsApp. *}
         {widget name='ps_shoppingcart'}
       </div>
     </div>

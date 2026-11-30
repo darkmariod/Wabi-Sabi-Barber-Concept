@@ -16,6 +16,7 @@ require_once __DIR__ . '/classes/NfPanelOrderService.php';
 require_once __DIR__ . '/classes/NfPanelHomeService.php';
 require_once __DIR__ . '/classes/NfPanelPromoCardService.php';
 require_once __DIR__ . '/classes/NfPanelCategoryService.php';
+require_once __DIR__ . '/classes/NfPanelMegaMenuService.php';
 
 class Nf_Panel extends Module
 {
@@ -200,8 +201,13 @@ class Nf_Panel extends Module
         } catch (Throwable $e) {
             $cards = []; // table not created yet
         }
+        try {
+            $megaMenu = (new NfPanelMegaMenuService($this->context))->getData();
+        } catch (Throwable $e) {
+            $megaMenu = []; // the menu falls back to plain subcategory tiles
+        }
 
-        return ['promo_cards' => $cards];
+        return ['promo_cards' => $cards, 'mega_menu' => $megaMenu];
     }
 
     /**
