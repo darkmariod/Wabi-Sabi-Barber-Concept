@@ -56,5 +56,7 @@ const SIZES = { desktop: { width: 1440, height: 900 }, android: { width: 360, he
   res('send order by WhatsApp button', await p.locator('a[href*="wa.me"], a[href*="whatsapp"]').count() > 0);
   res('no JS errors', !errors.length, [...new Set(errors)].slice(0, 3).join(' | '));
   console.log('ORDER_REF=' + ref);
+  const wa = await p.locator('a.nf-confirm__wa').first().getAttribute('href').catch(() => '');
+  if (wa) console.log('WA_LINK=' + wa);
   await b.close(); done();
 })().catch(() => { process.exitCode = 1; });
