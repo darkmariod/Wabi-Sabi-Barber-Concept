@@ -52,7 +52,7 @@ Después de las pruebas se borró todo lo creado (producto, catálogos, banner y
 | 2 | Precios reales | Dueño | Mi Tienda > Productos > Editar |
 | 3 | QR de DeUna y titular de las cuentas | Dueño | Se sube y aparece solo |
 | 4 | Cambiar la contraseña del dueño, que hoy es de prueba | Al entregar | `setup-owner.php --email=natufitness@gmail.com --password=-` |
-| 5 | Copia diaria de la base de datos | En el servidor final | Línea de cron en `scripts/backup-db.sh` |
+| 5 | Copia mensual de la base de datos (el día 1 de cada mes) | En el servidor final | Línea de cron en `scripts/backup-db.sh` |
 | 6 | Borrar los pedidos y clientes de prueba | Antes de abrir | `setup-owner.php --purge-demo-orders --dry-run`, y después sin `--dry-run` |
 | 7 | Dominio y servidor del dueño | Dueño | `docs/entrega-docker.md` |
 

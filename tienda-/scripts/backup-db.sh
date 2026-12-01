@@ -1,17 +1,18 @@
 #!/bin/sh
-# Daily database backup of the NatuFitness store (orders, customers, products, settings).
-# Keeps the last 14 days in /opt/natufitness/backups as gzipped SQL.
+# Monthly database backup of the NatuFitness store (orders, customers, products, settings).
+# Keeps about the last 6 months in /opt/natufitness/backups as gzipped SQL (also keeps the
+# extra copies made by hand before a deploy until they are 6 months old).
 # Product photos are not included: the catalog photos live in the git repository
 # (scripts/catalog-2026, scripts/catalog-photos) and are reloaded by the import scripts.
 #
-# Installed on the VPS as a root cron job (03:30 every day):
-#   30 3 * * * /opt/natufitness/scripts/backup-db.sh >> /opt/natufitness/backups/backup.log 2>&1
+# Installed on the VPS as a root cron job (03:30 on the 1st of every month):
+#   30 3 1 * * /opt/natufitness/scripts/backup-db.sh >> /opt/natufitness/backups/backup.log 2>&1
 # Restore: gunzip -c FILE.sql.gz | docker compose exec -T db sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" "${MYSQL_DATABASE:-prestashop}"'
 set -eu
 
 PROJECT_DIR=/opt/natufitness
 BACKUP_DIR="$PROJECT_DIR/backups"
-KEEP_DAYS=14
+KEEP_DAYS=186
 STAMP=$(date +%Y%m%d-%H%M)
 TARGET="$BACKUP_DIR/natufitness-$STAMP.sql.gz"
 

@@ -92,10 +92,10 @@ Archivos de la entrega:
   docker compose exec -u www-data prestashop php /opt/natufitness/scripts/setup-mail.php
   ```
 
-- Copia diaria de la base de datos (`crontab -e`):
+- Copia mensual de la base de datos, el día 1 de cada mes a las 03:30 (`crontab -e`):
 
   ```
-  30 3 * * * cd /opt/natufitness && docker compose exec -T db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction prestashop' | gzip > /opt/natufitness/backup-$(date +\%a).sql.gz
+  30 3 1 * * cd /opt/natufitness && docker compose exec -T db sh -c 'mysqldump -uroot -p"$MYSQL_ROOT_PASSWORD" --single-transaction prestashop' | gzip > /opt/natufitness/backup-$(date +\%Y-\%m).sql.gz
   ```
 
 ## Cambiar de dominio más adelante
