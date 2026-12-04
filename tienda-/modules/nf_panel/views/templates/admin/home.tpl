@@ -3,7 +3,7 @@
  *}
 <section class="nfp-home">
   <h2 class="nfp-section-title"><i class="material-icons" aria-hidden="true">view_carousel</i>{l s='Banners de la portada' d='Modules.Nfpanel.Admin'}</h2>
-  <p class="nfp-help">{l s='Son las fotos grandes que pasan solas al entrar a la tienda. Medida ideal: 1920 × 600 px (horizontal), JPG o PNG de hasta %mb% MB.' sprintf=['%mb%' => $nf_max_banner_mb] d='Modules.Nfpanel.Admin'}</p>
+  <p class="nfp-help">{l s='Son las fotos grandes que pasan solas al entrar a la tienda. Medida ideal: 1920 × 600 px (horizontal), JPG, PNG o WEBP de hasta %mb% MB.' sprintf=['%mb%' => $nf_max_banner_mb] d='Modules.Nfpanel.Admin'}</p>
 
   <form class="nfp-form nfp-banner-form" method="post" enctype="multipart/form-data" action="{$nf_base_url|escape:'html':'UTF-8'}&amp;section=home">
     <input type="hidden" name="token" value="{$nf_token|escape:'html':'UTF-8'}">

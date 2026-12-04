@@ -326,3 +326,6 @@
   .nfp .nfp-btn--big { min-height: 46px; font-size: 16px; }
   .nfp .nfp-item__name { font-size: 16px; }
 }
+
+/* The switch track collapsed to 0px wide on some panel widths: give it a fixed size. */
+.nfp .nfp-switch__track { display: inline-block; width: 56px; min-width: 56px; }

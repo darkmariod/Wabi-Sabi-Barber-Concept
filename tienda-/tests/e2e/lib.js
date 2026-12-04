@@ -7,15 +7,25 @@ const os = require('os');
 const BASE = (process.env.BASE || 'http://localhost:8088').replace(/\/$/, '');
 const CACHE = os.homedir() + '/Library/Caches/ms-playwright';
 
+// Installed Chromium-based browsers used when Playwright's own browsers are not downloaded.
+const SYSTEM_CHROMIUM = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser',
+  '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+].filter(Boolean);
+
 function launch(engine = 'chromium') {
   const dirs = fs.existsSync(CACHE) ? fs.readdirSync(CACHE) : [];
   if (engine === 'webkit') {
     const wk = dirs.filter(d => d.startsWith('webkit-')).sort().pop();
-    return webkit.launch(wk ? { executablePath: `${CACHE}/${wk}/pw_run.sh` } : {});
+    if (wk && fs.existsSync(`${CACHE}/${wk}/pw_run.sh`)) return webkit.launch({ executablePath: `${CACHE}/${wk}/pw_run.sh` });
+    console.log('note: WebKit not installed, using Chromium with the same device settings');
   }
   const sh = dirs.filter(d => d.startsWith('chromium_headless_shell-')).sort().pop();
-  const exe = sh && fs.readdirSync(`${CACHE}/${sh}`).map(d => `${CACHE}/${sh}/${d}/chrome-headless-shell`).find(fs.existsSync);
-  return chromium.launch(exe ? { executablePath: exe } : {});
+  const exe = (sh && fs.readdirSync(`${CACHE}/${sh}`).map(d => `${CACHE}/${sh}/${d}/chrome-headless-shell`).find(fs.existsSync))
+    || SYSTEM_CHROMIUM.find(fs.existsSync);
+  return chromium.launch(exe ? { executablePath: exe, headless: true } : {});
 }
 
 function creds() {
