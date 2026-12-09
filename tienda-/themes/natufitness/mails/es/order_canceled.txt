@@ -1,0 +1,17 @@
+ 
+
+{shop_url}
+
+Hola {firstname} {lastname},
+
+ID Pedido {order_name} - Pedido cancelado
+
+Su pedido con número de referencia {order_name} de {shop_name} ha sido cancelado por el comerciante.
+
+Si tienes preguntas sobre la cancelación, escríbenos por WhatsApp.
+
+Si tienes alguna duda sobre tu pedido, respóndenos por WhatsApp y te ayudamos.
+
+[{shop_name}]({shop_url})
+
+Powered by [PrestaShop](https://www.prestashop-project.org/)

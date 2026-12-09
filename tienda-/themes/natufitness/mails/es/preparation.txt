@@ -1,0 +1,16 @@
+ 
+
+{shop_url}
+
+Hola {firstname} {lastname},
+
+ID Pedido {order_name} - Procesando pedido
+
+Nos encontramos procesando su pedido con la referencia {order_name} de {shop_name}.
+
+Si tienes alguna duda sobre tu pedido, respóndenos por WhatsApp y te ayudamos.
+
+
+[{shop_name}]({shop_url})
+
+Powered by [PrestaShop](https://www.prestashop-project.org/)

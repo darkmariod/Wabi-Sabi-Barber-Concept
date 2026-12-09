@@ -1,0 +1,43 @@
+ 
+
+{shop_url}
+
+Hola {firstname} {lastname},
+
+¡Gracias por comprar en {shop_name}!
+
+Detalles del pedido
+
+Pedido: {order_name} Realizado el {date}
+
+Pago: {payment}
+
+Referencia	Producto	Precio unitario	Cantidad	Precio total  {products_txt} {discounts_txt}
+Productos	{total_products}
+Descuentos	{total_discounts}
+Transporte	{total_shipping}
+Incluyendo impuestos totales	{total_tax_paid}
+Total pagado	{total_paid}
+
+Transporte
+
+Transportista: {carrier}
+
+Pago: {payment}
+
+Embalaje reciclado: {recycled_packaging_label}
+
+Dirección de entrega
+
+{delivery_block_txt}
+
+Dirección de facturación
+
+{invoice_block_txt}
+
+Si tienes alguna duda sobre tu pedido, respóndenos por WhatsApp y te ayudamos.
+
+
+[{shop_name}]({shop_url})
+
+Powered by [PrestaShop](https://www.prestashop-project.org/)

@@ -1,0 +1,32 @@
+ 
+
+{shop_url}
+
+Hola {firstname} {lastname},
+
+¡Gracias por comprar en {shop_name}!
+
+ID Pedido {order_name} - Pendiente de Pago
+
+Su pedido con la referencia {order_name} ha sido completado correctamente y será enviado tan pronto como recibamos tu pago.
+
+Método de pago: transferencia bancaria
+
+Ha elegido pagar por transferencia bancaria. Aquí está la información que necesita para realizar la transferencia:
+
+Importe:  {total_paid}
+
+Titular de la cuenta:  {bankwire_owner}
+
+Datos de la cuenta: {bankwire_details}
+
+Dirección bancaria: {bankwire_address}
+
+Por favor, incluya el número de referencia de su pedido en los detalles de la transferencia bancaria.
+
+Si tienes alguna duda sobre tu pedido, respóndenos por WhatsApp y te ayudamos.
+
+
+[{shop_name}]({shop_url})
+
+Powered by [PrestaShop](https://www.prestashop-project.org/)

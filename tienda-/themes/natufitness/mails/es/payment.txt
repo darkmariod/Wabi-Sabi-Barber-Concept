@@ -1,0 +1,16 @@
+ 
+
+{shop_url}
+
+Hola {firstname} {lastname},
+
+¡Gracias por comprar en {shop_name}!
+
+Su pago para el pedido con refencia {order_name} ha sido procesado correctamente.
+
+Si tienes alguna duda sobre tu pedido, respóndenos por WhatsApp y te ayudamos.
+
+
+[{shop_name}]({shop_url})
+
+Powered by [PrestaShop](https://www.prestashop-project.org/)
